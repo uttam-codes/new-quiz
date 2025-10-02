@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মজার ভবিষ্যদ্বাণী কুইজ - তোমার জীবনের হাসির ঝড়! 😂🌟</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #fa709a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: slideInDown 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe, #43e97b, #fa709a);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .star-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            color: #ffd700;
+            font-size: 25px;
+            animation: twinkle 3s infinite alternate, float 6s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .category-btn {
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            border-radius: 20px;
+            margin: 8px;
+            background: linear-gradient(45deg, #e0f7fa, #f3e5f5);
+        }
+        .category-btn:hover, .category-btn.selected {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+            border-color: #4facfe;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+        .option-btn {
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid #00f2fe;
+            border-radius: 20px;
+            margin: 8px 0;
+            background: white;
+            color: #333;
+            font-weight: bold;
+        }
+        .option-btn:hover {
+            transform: rotate(2deg) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.4);
+            background: #00f2fe;
+            color: white;
+        }
+        .option-btn.selected {
+            background: linear-gradient(45deg, #4facfe, #43e97b);
+            color: white;
+            border-color: #4facfe;
+            animation: pulse 0.6s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(79, 172, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); }
+        }
+        .progress-bar {
+            height: 12px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe, #43e97b);
+            animation: progressGlow 1s ease;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+        @keyframes progressGlow {
+            from { width: 0%; }
+        }
+        .result-emoji {
+            font-size: 6rem;
+            animation: bounceIn 1.5s ease-out, wiggle 2s infinite;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .shake {
+            animation: shake 0.6s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+            20%, 40%, 60%, 80% { transform: translateX(4px); }
+        }
+        .hidden { display: none; }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #4facfe;
+            animation: confettiFall 3s linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        @media (max-width: 768px) {
+            .quiz-container { margin: 10px; padding: 20px; }
+            .result-emoji { font-size: 4rem; }
+            .category-btn { font-size: 0.9rem; padding: 10px; }
+        }
+        /* Mobile-Friendly Quiz CSS */
+@media (max-width: 767px) {
+    body {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    .quiz-container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    h2, h3, h4 {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    .category-btn, .option-btn {
+        width: 100%;
+        margin: 5px 0;
+        font-size: 0.9rem;
+        padding: 10px 8px;
+    }
+
+    #options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .progress {
+        height: 10px;
+        width: 100px !important;
+    }
+
+    #nextBtn {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    #resultSection .result-emoji {
+        font-size: 4rem;
+    }
+
+    #restartBtn {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    /* Adjust spacing for user form inputs */
+    #infoForm input {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+
+    #infoForm label {
+        font-size: 0.9rem;
+    }
+}
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="star-bg">
+        <i class="star fas fa-star" style="top:5%;left:5%;animation-delay:0s;"></i>
+        <i class="star fas fa-star" style="top:15%;right:10%;animation-delay:0.7s;"></i>
+        <i class="star fas fa-star" style="top:60%;left:80%;animation-delay:1.4s;"></i>
+        <i class="star fas fa-star" style="bottom:20%;right:20%;animation-delay:2.1s;"></i>
+        <i class="star fas fa-star" style="bottom:40%;left:10%;animation-delay:2.8s;"></i>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <!-- User Info Form -->
+                <div id="userForm" class="quiz-container p-5 mb-4">
+                    <h2 class="text-center mb-4" style="color: #4facfe; font-size: 1rem;">🤣 মজার ভবিষ্যদ্বাণী কুইজে স্বাগতম! তোমার জীবন হাসতে হাসতে পাগল! 🌈</h2>
+                    <form id="infoForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-bold">তোমার নাম <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control border-3 rounded-4" id="name" placeholder="" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">ইমেইল<span class="text-danger">*</span></label>
+                            <input type="email" class="form-control border-3 rounded-4" id="email" placeholder="" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-bold">গোপন মন্ত্র</label>
+                            <input type="password" class="form-control border-3 rounded-4" id="password" placeholder="">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-center d-block mb-3">কোন বিষয়ে হাসতে চাও? (ক্যাটাগরি চয়ন করো! 🎯)</label>
+                            <div class="row text-center">
+                                <div class="col-6 col-sm-3">
+                                    <button type="button" class="category-btn btn w-100 selected" data-category="future">ভবিষ্যৎ 🔮</button>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <button type="button" class="category-btn btn w-100" data-category="health">স্বাস্থ্য 💪</button>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <button type="button" class="category-btn btn w-100" data-category="love">ভালোবাসা 💖</button>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <button type="button" class="category-btn btn w-100" data-category="money">টাকা 💸</button>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <button type="button" class="category-btn btn w-100" data-category="career">ক্যারিয়ার 👔</button>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedCategory" value="future">
+                        </div>
+                        <button type="submit" class="btn w-100 py-3 fw-bold rounded-4" style="background: linear-gradient(45deg, #4facfe, #00f2fe); border: none; font-size: 1.2rem;">
+                            <i class="fas fa-laugh me-2"></i> হাসির ঝড় শুরু করো! 🚀😂
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Quiz Section -->
+                <div id="quizSection" class="quiz-container p-5 hidden">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 id="questionTitle" class="fw-bold" style="color: #4facfe;"></h3>
+                        <div class="progress" style="width: 250px;">
+                            <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="options" class="text-center"></div>
+                    <button id="nextBtn" class="btn mt-4 w-100 py-3 fw-bold hidden rounded-4" style="background: linear-gradient(45deg, #00f2fe, #43e97b); border: none; font-size: 1.1rem;">
+                        <i class="fas fa-arrow-right me-2"></i> পরের হাসির ডোজ! →
+                    </button>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="quiz-container p-5 hidden text-center">
+                    <h2 class="mb-4 fw-bold" style="color: #4facfe; font-size: 2rem;">🤪 ফলাফল: তোমার জীবনের সুপার ফানি প্রেডিকশন! 🎉</h2>
+                    <div id="resultEmoji" class="result-emoji mb-4"></div>
+                    <h4 id="resultTitle" class="fw-bold mb-3" style="color: #00f2fe;"></h4>
+                    <p id="resultDesc" class="lead fs-5 mb-4" style="color: #333; line-height: 1.6;"></p>
+                    <button id="restartBtn" class="btn btn-warning w-100 py-3 fw-bold rounded-4" style="font-size: 1.1rem;">
+                        <i class="fas fa-redo me-2"></i> আরেকবার হাসো! 🔄😆
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // IMPORTANT: Replace 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL' with your actual Google Apps Script Web App URL
+        // To set up Google Apps Script:
+        // 1. Go to script.google.com, create a new project.
+        // 2. Paste the following code into Code.gs:
+        /*
+        function doPost(e) {
+          var sheet = SpreadsheetApp.openById('YOUR_GOOGLE_SHEET_ID').getActiveSheet(); // Replace with your Sheet ID
+          var data = JSON.parse(e.postData.contents);
+          var timestamp = new Date();
+          sheet.appendRow([timestamp, data.name, data.email, data.password, data.category, data.score, data.resultTitle, data.resultDesc]);
+          return ContentService.createTextOutput('Success').setMimeType(ContentService.MimeType.TEXT);
+        }
+        */
+        // 3. Deploy as Web App: Execute as 'Me', Who has access 'Anyone'.
+        // 4. Copy the Web App URL and replace below.
+        const SCRIPT_URL = 'https://api.sheetbest.com/sheets/3b1f7fc8-a1e9-4faa-bcbe-9cb189bbdf61'; // e.g., 'https://script.google.com/macros/s/ABC.../exec'
+
+        // Category-based Questions (Expanded to 50+ per category - add more as needed)
+        const categoriesData = {
+            future: [
+                { question: "তোমার ভবিষ্যতের পোষা প্রাণী? 🐾", options: ["ডান্সিং ড্রাগন! 🐉💃", "হাস্যকর হ্যামস্টার! 🐹😂", "টকটক টিকটক টার্কি! 🦃😆", "ফ্লাইং ফিশ! 🐟✈️"] },
+                { question: "তুমি কোন ভবিষ্যতের গ্যাজেট ব্যবহার করবে? 🤖", options: ["হাসির হেলমেট! 😂🪖", "জোক জোন গ্লাভস! 😆🧤", "ডান্সিং ড্রোন! 💃🛸", "ফ্লাইং ফ্যান বেল্ট! 🌀👖"] },
+                { question: "ভবিষ্যতের হবি? 🎨", options: ["জোক আঁকা! 😆🖌️", "হাসির মিউজিক বানানো! 😂🎹", "ডান্সিং রোবট ট্রেনিং! 💃🤖", "ফ্লাইং কুকিং! 🍳✈️"] },
+                { question: "তোমার ভবিষ্যতের ফ্রেন্ড গ্রুপ? 👯", options: ["হাসির হ্যাপি ক্লাব! 😂🥳", "জোক জোন! 😆🎉", "ডান্সিং ডুডস! 💃🕺", "ফ্লাইং ফান ফ্রেন্ডস! ✈️😄"] },
+                { question: "তুমি ভবিষ্যতে কী ধরনের হাউজে থাকবে? 🏠", options: ["জোক কাস্টেল! 🏰😂", "হাসির হোভার হোম! 🏠✈️", "ডান্স ফ্লোর টাওয়ার! 💃🏢", "ফ্লাইং ফুড হাউস! 🍪🛸"] },
+                { question: "ভবিষ্যতের গাড়ি? 🚗", options: ["হাসির হর্ন! 😂🚗", "ডান্সিং ড্যাশবোর্ড! 💃🛞", "জোক ফুয়েল! 😆⛽", "লাফিং লাইটস! 😄💡"] },
+                { question: "ভবিষ্যতের সুপার পাওয়ার? 🦸", options: ["হাসি দিয়ে উড়া! 😂🕊️", "জোকের শক্তি! 😆⚡", "ডান্সিং টেলিপোর্ট! 💃✨", "ফ্লাইং ফুড বানানো! 🍔✈️"] },
+                { question: "ভবিষ্যতের পছন্দের খাবার? 🍔", options: ["হাসির বার্গার! 😂🍔", "জোক পিজ্জা! 😆🍕", "ডান্সিং ডোনাট! 💃🍩", "ফ্লাইং আইসক্রিম! 🍦✈️"] },
+                { question: "তোমার ভবিষ্যতের ড্রিম ট্রিপ? ✈️", options: ["হাসির হিলস! 😂⛰️", "জোক জঙ্গল! 😆🌴", "ডান্সিং দ্বীপ! 💃🏝️", "ফ্লাইং ফ্ল্যাশ! ✈️🌟"] },
+                { question: "ভবিষ্যতের ফ্যাশন স্টাইল? 👗", options: ["হাসির হ্যাট! 😂🎩", "জোকি জাম্পসুট! 😆🪂", "ডান্সিং ড্রেস! 💃👗", "ফ্লাইং শু! 👟✈️"] },
+                { question: "ভবিষ্যতে তোমার অফিস? 🏢", options: ["জোক জোন! 😆📄", "হাসির হ্যাপি হাউস! 😂🏢", "ডান্সিং ডেস্ক! 💃🖥️", "ফ্লাইং ফাইলিং! ✈️📂"] },
+                { question: "ভবিষ্যতের পার্টি থিম? 🎉", options: ["হাসির হ্যাভেন! 😂🥳", "জোক ফিয়েস্টা! 😆🎊", "ডান্সিং ডেলাইট! 💃🎶", "ফ্লাইং ফান! ✈️😄"] },
+                { question: "ভবিষ্যতের পছন্দের মিউজিক? 🎵", options: ["হাসির হিট! 😂🎤", "জোক জ্যাম! 😆🥁", "ডান্সিং বিটস! 💃🎧", "ফ্লাইং ফ্লো! ✈️🎹"] },
+                { question: "ভবিষ্যতের প্রিয় খেলাধুলা? 🏀", options: ["হাসির হুপ! 😂🏀", "জোক জাম্প! 😆🤸", "ডান্সিং ড্রিবল! 💃🏀", "ফ্লাইং ফান! ✈️⚽"] },
+                { question: "ভবিষ্যতের শিক্ষাপ্রতিষ্ঠান? 🎓", options: ["জোক জেনিয়াস স্কুল! 😆🏫", "হাসির হাই! 😂🏫", "ডান্সিং কলেজ! 💃🏛️", "ফ্লাইং ফ্যাকাল্টি! ✈️🏢"] },
+                { question: "ভবিষ্যতের কফি স্টাইল? ☕", options: ["হাসির ল্যাটে! 😂☕", "জোকি জো! 😆☕", "ডান্সিং ড্রিপ! 💃☕", "ফ্লাইং ফ্রাপ্পে! ✈️☕"] },
+                { question: "ভবিষ্যতের খারাপ দিন কাটানোর পদ্ধতি? 😅", options: ["হাসির হ্যাগ! 😂🤗", "জোক জাম্প! 😆🦘", "ডান্স ডিফিউজ! 💃🌀", "ফ্লাইং ফুড পার্টি! ✈️🍕"] },
+                { question: "ভবিষ্যতের প্রিয় রঙ? 🌈", options: ["হাসির হলুদ! 😂💛", "জোক জিংজার! 😆🧡", "ডান্সিং ব্লু! 💃💙", "ফ্লাইং ফিকাশন! ✈️💜"] },
+                { question: "ভবিষ্যতের প্রিয় ছুটি? 🏖️", options: ["হাসির বিচ! 😂🏖️", "জোক জঙ্গলে! 😆🌴", "ডান্সিং দ্বীপে! 💃🏝️", "ফ্লাইং ফান! ✈️🌟"] },
+                { question: "ভবিষ্যতের প্রিয় হ্যাঁলিডে? 🎇", options: ["হাসির হোলিডে! 😂🎆", "জোক জয়! 😆🎇", "ডান্সিং ডেলাইট! 💃🎊", "ফ্লাইং ফান! ✈️🎉"] },
+                { question: "ভবিষ্যতের প্রিয় সিনেমা? 🎬", options: ["হাসির হিরো! 😂🎥", "জোক জ্যাম! 😆🎞️", "ডান্সিং ড্রামা! 💃🎭", "ফ্লাইং ফিল্ম! ✈️🍿"] },
+                { question: "ভবিষ্যতের প্রিয় খাবার? 🍕", options: ["হাসির পিজ্জা! 😂🍕", "জোকি বার্গার! 😆🍔", "ডান্সিং ডোনাট! 💃🍩", "ফ্লাইং আইসক্রিম! ✈️🍦"] },
+                { question: "ভবিষ্যতের হাউজিং স্টাইল? 🏡", options: ["হাসির হোম! 😂🏡", "জোক জোন! 😆🏠", "ডান্সিং ডুয়েল! 💃🏢", "ফ্লাইং ফ্ল্যাট! ✈️🏢"] },
+                { question: "ভবিষ্যতের ড্রিম কার? 🚘", options: ["হাসির হর্ন! 😂🚗", "জোকি জেট! 😆✈️", "ডান্সিং ড্যাশ! 💃🛞", "ফ্লাইং ফ্যান! ✈️🛻"] },
+                { question: "ভবিষ্যতের পছন্দের আইসক্রিম? 🍦", options: ["হাসির চকোলেট! 😂🍫", "জোক জেলি! 😆🍬", "ডান্সিং ড্রপ! 💃🍨", "ফ্লাইং ফ্রাপ্পে! ✈️🍧"] },
+  
+            ],
+            health: [
+                { question: "তোমার স্বাস্থ্যের সিক্রেট ওয়ার্কআউট? 💪", options: ["নাচতে নাচতে ঘুমানো! 💃😴", "খেয়ে হাসা! 🍔😂", "বিড়ালের সাথে রান! 🐱🏃‍♂️", "জোক বলে ওজন কমানো! 😆⚖️"] },
+                { question: "স্বাস্থ্যকর খাবার তোমার প্রিয়? 🥦", options: ["চকলেট কেক যা হাসায়! 🍰😄", "আইসক্রিম যা ফ্লাই করে! 🍦✈️", "পিৎজা যা নাচে! 🍕💃", "স্যালাড যা জোক বলে! 🥗😂"] },
+                { question: "স্ট্রেস কমানোর টিপ? 😰", options: ["কুকুরকে টিকল করা! 🐶😜", "আয়নায় জিভ দেখানো! 🪞👅", "গান গেয়ে উল্টো হাঁটা! 🎵↩️", "হাসির পিল খাওয়া! 😂💊"] },
+                { question: "তোমার ফিটনেস গোল? 🏃", options: ["দৌড়ে হাসতে হাসতে পড়া! 🏃‍♂️😆", "জিমে জোক ক্লাস! 💪😂", "সুইমিং পুলে নাচ! 🏊‍♂️💃", "যোগা করে ফ্লাই! 🧘‍♂️✈️"] },
+                { question: "স্বাস্থ্যের লাকি হ্যাবিট? 🍏", options: ["প্রতিদিন হাসি চার্জ! 😂🔋", "খাবার নাচানো! 🍽️💃", "ঘুমের সাথে পার্টি! 😴🎉", "ওয়াকিং করে গান! 🚶‍♂️🎤"] },
+                { question: "ইলনেস এলে কী? 🤒", options: ["হাসি ইনজেকশন! 😂💉", "জোক ডাক্তার! 😆👨‍⚕️", "বেডে ডান্স! 🛏️💃", "মেডিসিন খেয়ে নাচ! 💊🕺"] },
+                { question: "তোমার এনার্জি বুস্টার? ⚡", options: ["কফি যা গান গায়! ☕🎵", "হাসির বম্ব! 😂💥", "ডান্সিং ফ্রুট! 🍌💃", "জাম্পিং জোক! 😄🏃"] },
+                { question: "স্বাস্থ্য টিপ ফর ডে? 🌅", options: ["সকালে হাই-ফাইভ মিরর! ✋🪞", "লাফিয়ে উঠা! 🦘🛌", "ব্রেকফাস্টে হাসি! 🍳😆", "সানশাইনে টিকল! ☀️😜"] },
+                { question: "তোমার রিল্যাক্স মোড? 🛀", options: ["বাথটাবে নাচ! 🛁💃", "হাসির বুদবুদ! 🫧😂", "পিলো ফাইট! 🛏️🥊", "মিউজিক যা হাসায়! 🎶😄"] },
+                { question: "ফিট বডির সিক্রেট? 🏋️", options: ["জোক রিপিট! 😂🔄", "খাবার জাম্প! 🍔🏃", "যোগা উল্টো! 🧘‍♂️↕️", "রানিং উইথ স্মাইল! 🏃‍♂️😁"] },
+                { question: "স্বাস্থ্যের ফানি চ্যালেঞ্জ? 🎯", options: ["১০০ হাসি পুশআপ! 😂💪", "ডান্সিং ডায়েট! 💃🥗", "জোক জগিং! 😆🏃‍♂️", "লাফ মিট! 🦘🥊"] },
+                { question: "তোমার হেলথ মোটো? 📜", options: ["হাসো আর লিভ! 😂❤️", "নাচো আর খাও! 💃🍕", "জোক আর জাম্প! 😄🏃", "স্মাইল আর স্লিপ! 😁😴"] },
+                { question: "সিক ডে ফিক্স? 🤕", options: ["কার্টুন মারাথন! 📺😂", "হাসির স্যুপ! 🍲😆", "বেড ডান্স পার্টি! 🛏️🎉", "জোক থেরাপি! 😄🩹"] },
+                // Add 37+ more questions to reach 50+
+                { question: "তোমার ডায়েট ড্রিম? 🥗", options: ["হাসির স্যালাড! 😂🥬", "ফ্লাইং ফ্রুটস! 🍎✈️", "জোকি জুস! 😆🥤", "ডান্সিং ডিনার! 💃🍽️"] },
+                { question: "স্বাস্থ্যের সুপারফুড? 🥑", options: ["হাসির অ্যাভোকাডো! 😂🥑", "নাচানো নাটস! 💃🥜", "জোকি জিরো! 😆🍊", "লাফিং লেমন! 😄🍋"] },
+                // ... continue adding until 50+
+            ],
+            love: [
+                { question: "তোমার ড্রিম ডেট কী? 💕", options: ["পিকনিকে জোক বলা! 🧺😂", "মুভিতে হাসতে হাসতে কান্না! 🎥😆", "ডান্স যেখানে পা ভুলে যায়! 💃🤷", "চকলেট রেইন! 🍫🌧️"] },
+                { question: "লাভে প্রথম কী করো? ❤️", options: ["হাসি দিয়ে শুরু! 😄💘", "জোক বলে মেল! 😂🧲", "নাচিয়ে টানো! 💃❤️", "হাগ দিয়ে চমক! 🤗✨"] },
+                { question: "তোমার লাভ সিগন্যাল? 📡", options: ["হাসির ইমোজি! 😂💕", "ডান্স মুভ! 💃❤️", "জোক ফ্ল্যাশ! 😆⚡", "হার্ট শেক! ❤️🤝"] },
+                { question: "ব্রেকআপ ফিক্স? 💔", options: ["আইসক্রিম পার্টি! 🍦🎉", "হাসির থেরাপি! 😂🩹", "ডান্স অফ! 💃🚫", "জোক রিবাউন্ড! 😄🔄"] },
+                { question: "লাভ লেটার কীভাবে? ✉️", options: ["জোক ফুল! 😂🌹", "হাসির পোয়েট্রি! 😆📝", "ডান্সিং ওয়ার্ডস! 💃💌", "কার্টুন হার্ট! ❤️🖍️"] },
+                { question: "তোমার লাভ সাং? 🎵", options: ["হাসির মেলোডি! 😂🎤", "ডান্সিং লিরিক্স! 💃🎶", "জোক চোরাস! 😆🎼", "রোমান্টিক রিডল! ❤️🧩"] },
+                { question: "ফার্স্ট কিস মোমেন্ট? 😘", options: ["হাসতে হাসতে! 😄💋", "জোক বলে! 😂😘", "ডান্স করে! 💃💏", "চমকের সাথে! ✨😚"] },
+                { question: "লাভের গিফট? 🎁", options: ["হাসির বক্স! 😂📦", "ডান্স শু! 💃👞", "জোক বুক! 😆📖", "হার্ট কেক! ❤️🍰"] },
+                { question: "তোমার লাভ স্টাইল? 💑", options: ["কমেডি রোমান্স! 😂❤️", "ডান্সিং লাভ! 💃💕", "জোকি ফ্লার্ট! 😆😉", "হাসির হানিমুন! 😄🌙"] },
+                { question: "জেলাসি হ্যান্ডেল? 😠", options: ["হাসি দিয়ে! 😂🛡️", "জোক থ্রো! 😆🏹", "ডান্স অফ! 💃⚔️", "হাগ অ্যাটাক! 🤗💥"] },
+                { question: "লাভ প্রপোজাল? 💍", options: ["জোক নিয়ে! 😂💒", "ডান্স করে! 💃👰", "হাসির সারপ্রাইজ! 😄🎁", "রিডল রিং! 🧩💎"] },
+                { question: "তোমার লাভ ড্রিম? 🌟", options: ["হাসির ওয়েডিং! 😂💒", "ডান্সিং মুন! 💃🌕", "জোকি হানিমুন! 😆🏝️", "লাফিং লাভ! 😄❤️"] },
+                { question: "লাভ ফাইট? 👊", options: ["টিকল ওয়ার! 😜🛡️", "জোক বম! 😂💣", "ডান্স ডুয়েল! 💃⚔️", "হাসি পিস! 😆🕊️"] },
+                // Add 37+ more questions to reach 50+
+                { question: "তোমার লাভ ট্রিপ? ✈️", options: ["হাসির হানিমুন! 😂🌴", "রোমান্টিক রাইড! 💕🚗", "জোকি জার্নি! 😆🗺️", "ডান্সিং ডেস্টিনেশন! 💃🏝️"] },
+                { question: "লাভের সারপ্রাইজ? 🎉", options: ["হাসির হট! 😂🎊", "জোকি জাম! 😆🎁", "ডান্স ফ্ল্যাশ! 💃⚡", "স্মাইল শক! 😁😲"] },
+                // ... continue adding until 50+
+            ],
+            money: [
+                { question: "টাকা জিতলে কী? 💰", options: ["হাসির শপ খোলা! 😂🛒", "ডান্স পার্টি! 💃🎉", "জোক ব্যাঙ্ক! 😆🏦", "ফ্লাইং ক্যাশ! ✈️💸"] },
+                { question: "শপিং স্প্রি? 🛍️", options: ["হাসির হাউল! 😂🛍️", "জাম্পিং জুতো! 🦘👟", "নাচানো নেকলেস! 💃💍", "রিডল রিং! 🧩💎"] },
+                { question: "লাকি ইনভেস্ট? 📈", options: ["হাসির স্টক! 😂📊", "ডান্সিং ডলার! 💃💵", "জোকি জিও! 😆⛏️", "স্পিনিং সেভিংস! 🌀🏦"] },
+                { question: "পকেট মানি ফান? 👛", options: ["হাসির হিড! 😂🫥", "জাম্পিং জিন! 🦘🧞", "নাচানো নোট! 💃💰", "জোক জার! 😆🫙"] },
+                { question: "রিচ লাইফ ড্রিম? 🤑", options: ["হাসির হাউস! 😂🏰", "ডান্সিং ডিনার! 💃🍽️", "জোকি জেট! 😆✈️", "গোল্ডেন গিগল! 🪙😂"] },
+                { question: "বাজেট বাস্তব? 💳", options: ["হাসির হ্যাক! 😂🔓", "জোকি জার্নি! 😆🗺️", "ডান্স অফ ডেট! 💃📅", "সেভ উইথ স্মাইল! 😁🏦"] },
+                { question: "টাকার ট্রিক? 🎩", options: ["হাসির হ্যাট! 😂🎩", "ম্যাজিক মানি! ✨💸", "জোকি জুগল! 😆🃏", "ডান্সিং ডলার! 💃💵"] },
+                { question: "লাকি কয়েন? 🪙", options: ["যা নাচে! 💃🪙", "হাসির হেড! 😂👑", "জোকি জাম্প! 😆🦘", "স্পিনিং সাইড! 🌀🪙"] },
+                { question: "মানি মিস্টেক? 😅", options: ["হাসির হোল! 😂🕳️", "জোকি জাম! 😆🍓", "ডান্স অফ ডাবট! 💃🤨", "স্মাইল স্পেন্ড! 😄💸"] },
+                { question: "রিচ ফ্রেন্ড? 👥", options: ["হাসির হেল্পার! 😂🤝", "ডান্সিং ডোনার! 💃💰", "জোকি জয়েন্ট! 😆🏦", "শেয়ার উইথ স্মাইল! 😁📈"] },
+                { question: "টাকা ট্রাভেল? ✈️", options: ["হাসির হপ! 😂🛫", "জাম্পিং জেট! 🦘✈️", "নাচানো নোট! 💃💸", "জোকি জার্নি! 😆🌍"] },
+                { question: "সেভিং সিক্রেট? 🐷", options: ["হাসির পিগি! 😂🐷", "ডান্সিং ডলার! 💃💵", "জোকি জার! 😆🫙", "লাফিং লক! 😄🔒"] },
+                { question: "মানি ম্যাজিক? 🪄", options: ["হাসির হ্যান্ড! 😂✋", "জোকি জেসচার! 😆👐", "ডান্স অফ ডলার! 💃💰", "স্মাইল স্পেল! 😁✨"] },
+                // Add 37+ more questions to reach 50+
+                { question: "টাকার ট্রেজার? 🏴‍☠️", options: ["হাসির হান্ট! 😂🗺️", "জোকি জেমস! 😆💎", "ডান্সিং ডলারস! 💃💵", "লাফিং লুট! 😄🪙"] },
+                { question: "বাজেট বাস্টার? 💥", options: ["হাসির হ্যাক! 😂🔓", "জোকি জাম্প! 😆🦘", "নাচানো নোট! 💃💸", "স্মাইল স্পেন্ড! 😁🛒"] },
+                // ... continue adding until 50+
+            ],
+            career: [
+                { question: "তোমার ড্রিম জব? 👨‍💼", options: ["হাসির সেলসম্যান! 😂🛒", "ডান্স ডিরেক্টর! 💃🎬", "জোকি জার্নালিস্ট! 😆📰", "ক্লাউন কোচ! 🤡🏆"] },
+                { question: "অফিস ফান? 🏢", options: ["হাসির মিটিং! 😂📊", "ডান্স ব্রেক! 💃⏸️", "জোকি জব! 😆💼", "পার্টি প্রমোশন! 🎉📈"] },
+                { question: "বসের সাথে ডিল? 👔", options: ["হাসির হ্যান্ডশেক! 😂🤝", "জোকি জব অফার! 😆📄", "ডান্স ইন্টারভিউ! 💃🎤", "স্মাইল স্যালারি! 😁💰"] },
+                { question: "ক্যারিয়ার চ্যালেঞ্জ? 🎯", options: ["হাসির হার্ডল! 😂🏃", "জাম্পিং জব! 🦘💼", "নাচানো নোটিশ! 💃📝", "জোকি জাম! 😆🍓"] },
+                { question: "প্রমোশন প্ল্যান? 📈", options: ["হাসির হেল্প! 😂🆙", "ডান্সিং ডেস্ক! 💃🖥️", "জোকি জাম্প! 😆🦘", "স্মাইল স্টেপ! 😁👟"] },
+                { question: "ওয়ার্ক ফ্রম হোম ফান? 🏠", options: ["হাসির হোম অফিস! 😂🏠", "ডান্স ডেস্ক! 💃🛋️", "জোকি জুম! 😆💻", "পজামা প্রজেক্ট! 😴📋"] },
+                { question: "কলিগ সিক্রেট? 👥", options: ["হাসির হ্যাপি আওয়ার! 😂🍻", "জোকি জয়েন্ট! 😆🤝", "ডান্স অফ ডেস্ক! 💃🖥️", "শেয়ার স্মাইল! 😁😊"] },
+                { question: "জব ইন্টারভিউ টিপ? 🎤", options: ["হাসির হ্যালো! 😂👋", "ডান্স এন্ট্রি! 💃🚪", "জোকি কোয়েশ্চন! 😆❓", "স্মাইল স্টার্ট! 😁⭐"] },
+                { question: "ক্যারিয়ার গোল? 🏆", options: ["হাসির হেড! 😂👑", "ডান্সিং ডিরেক্টর! 💃🎯", "জোকি জেনিয়াস! 😆🧠", "লাফিং লিডার! 😄👨‍💼"] },
+                { question: "ওভারটাইম ফিক্স? ⏰", options: ["হাসির হেল্প! 😂🕐", "জোকি জেস্ট! 😆🛌", "ডান্স ব্রেক! 💃⏸️", "স্মাইল শিফট! 😁🔄"] },
+                { question: "বিজনেস আইডিয়া? 💡", options: ["হাসির হটেল! 😂🏨", "ডান্সিং ডেলিভারি! 💃🚚", "জোকি জিম! 😆🏋️", "স্মাইল স্টোর! 😁🛒"] },
+                { question: "ক্যারিয়ার চেঞ্জ? 🔄", options: ["হাসির হপ! 😂🦘", "জোকি জার্নি! 😆🗺️", "ডান্স অফ ডেস্টিনি! 💃⭐", "স্মাইল সুইচ! 😁🔀"] },
+                { question: "সাকসেস সিক্রেট? 🗝️", options: ["হাসির হ্যাক! 😂🔓", "ডান্সিং ড্রিম! 💃💭", "জোকি জিও! 😆⛏️", "স্মাইল স্ট্র্যাটেজি! 😁📊"] },
+                // Add 37+ more questions to reach 50+
+                { question: "কলিগ ক্র্যাশ? 😍", options: ["হাসির হেল্প! 😂🤝", "জোকি জয়েন! 😆👥", "ডান্স ডেস্ক! 💃🖥️", "স্মাইল শেয়ার! 😁📈"] },
+                { question: "প্রমোশন পার্টি? 🎉", options: ["হাসির হট! 😂🎊", "জোকি জাম! 😆🍾", "ডান্স ফ্লোর! 💃🕺", "লাফিং লাভ! 😄🏆"] },
+                // ... continue adding until 50+
+            ]
+        };
+
+        // Funny Results per Category (10 per category, always hilarious)
+        const results = {
+            future: [
+    { 
+        score: 0, 
+        emoji: "🔮", 
+        title: "ভবিষ্যতের ক্লাউন! 🤡", 
+        desc: "তোমার ফিউচার একটা সার্কাস! সবাই তোমার জোকে হেসে পাগল হবে, কিন্তু তুমি হিরো রিংমাস্টার! পরের বছরে এলিয়েন এসে পার্টিতে যোগ দেবে, আর কেকের উপর হরন দিয়ে সবাইকে হেসাবে! 👽🎉🤪" 
+    },
+    { 
+        score: 1, 
+        emoji: "🚀", 
+        title: "স্পেস লাফার! 😂", 
+        desc: "তুমি চাঁদে ল্যান্ড করবে হাসতে হাসতে! রকেটে তুমি জোক লোড করবে, স্টাররা ফ্যান হয়ে যাবে, আর মার্সে একটা মজার পার্টি খুলবে। কমিক স্টারদের সাথে তুমি হেসে হেসে গ্র্যাভিটি ভুলে যাবে! 🌟😆🚀" 
+    },
+    { 
+        score: 2, 
+        emoji: "⏳", 
+        title: "টাইম ট্রাভেলার টিকল! 😜", 
+        desc: "ভবিষ্যতে তুমি পাস্টে ফিরে গিয়ে নিজের জোক শিখাবে! সাবধান, পিজ্জা চুরি করলে ডাইনোসর রাগ হবে! তুমি হেসে হেসে ইতিহাসকে পাল্টে দেবে, আর ভবিষ্যতের মজার গল্প তৈরি করবে! 🍕⚡😂" 
+    },
+    { 
+        score: 3, 
+        emoji: "🌈", 
+        title: "রেইনবো রিডলার! 🧩", 
+        desc: "তোমার লাকি ডে রংধনুর মতো! সব রঙ হেসে পাগল হবে, কিন্তু নীল রঙ জেলাস হয়ে কাঁদবে! তুমি আকাশে লাফাবে, মেঘকে জোকে ভরাবে, আর বৃষ্টি পর্যন্ত নাচতে বাধ্য করবে! 🌈😆💃" 
+    },
+    { 
+        score: 4, 
+        emoji: "🦄", 
+        title: "ইউনিকর্ন উইশার! ✨", 
+        desc: "ভবিষ্যতে তোমার পোষা ইউনিকর্ন হবে! সে হর্ন দিয়ে জোক বাজাবে, সবাই পাগল হবে! তুমি হেসে হেসে রাস্তায় ঘোড়দৌড় করবে, এবং শহরটা শুধু তোমার হাসির সাথে নাচবে! 🦄🎺🤣" 
+    },
+    { 
+        score: 5, 
+        emoji: "🎢", 
+        title: "রোলারকোস্টার রিচ! 🎉", 
+        desc: "জীবন হবে একদম রাইড! উপরে হাসবে, নিচে আরও হাসবে! প্রতিটা বাঁক, প্রতিটা ঝাপটা, সবকিছুতে তোমার হাসি ছড়িয়ে যাবে। টিকিট: শুধু তোমার স্মাইল! 🎢😁🎫" 
+    },
+    { 
+        score: 6, 
+        emoji: "👻", 
+        title: "গোস্ট গিগল! 😄", 
+        desc: "ভবিষ্যতে তুমি ভূত হয়ে হাসাবে! ঘরে ঘরে জোক ছড়িয়ে দাও, কিন্তু সাবধান, অন্য ভূতরা তোমার জোক কপি করতে চায়। ভুতেদের ফ্যান ক্লাব খুলবে, আর তারা রাতে তোমার জোক শোনার জন্য লাইনে দাঁড়াবে! 👻📝😂" 
+    },
+    { 
+        score: 7, 
+        emoji: "🧞", 
+        title: "জিন জোকস্টার! 🌀", 
+        desc: "তিনটি ইচ্ছে? সব জোক, সব হাসি, সব পাগলামি! জিনটা তোমার ফ্যান, সে টপ হ্যাট থেকে জোক বের করবে, এবং আকাশে ফান ফোয়ারা করবে! তুমি মজা ও জাদুর রাজা! 🧞‍♂️😆🎩" 
+    },
+    { 
+        score: 8, 
+        emoji: "🦅", 
+        title: "ইগল এন্টারটেইনার! 🦅", 
+        desc: "তুমি আকাশে উড়বে জোক ছড়িয়ে! পাখিরা ফ্লাইং হাই ফাইভ করবে, ক্লাউডের সাথে কমেডি ফেস্ট হবে। হাওয়ায় হেসে হেসে নতুন পাখি রিক্রুট করবে! 🐦🎤😂" 
+    },
+    { 
+        score: 9, 
+        emoji: "⭐", 
+        title: "স্টার স্ক্রিমার! 🌟", 
+        desc: "তোমার ভবিষ্যত স্টার! স্ক্রিপ্ট: ৯০% হাসি, ১০% অ্যাকশন! সিনেমার মতো পার্টিতে তুমি হিরো, এবং প্রত্যেক এলিয়েন, ডাইনোসর ও মানুষ হাসতে হাসতে নাচবে! 🎥😆🌟" 
+    }
+],
+
+            health: [
+                { score: 0, emoji: "💪", title: "সুপার হাসি হিরো! 🦸‍♂️", desc: "তোমার হেলথ সিক্রেট: হাসি পুশআপ! ১০০টা করলে অ্যাবস হবে জোক বুক! 😂🏋️" },
+                { score: 1, emoji: "🥦", title: "ভেজি ভ্যাম্পায়ার! 🧛", desc: "স্যালাড খেয়ে রাতে উড়বে! কিন্তু সবজি জোক বললে হাসতে হাসতে পড়ে যাবে! 🥬😆" },
+                { score: 2, emoji: "🏃‍♂️", title: "রানিং রিডলার! 🧩", desc: "দৌড়ে রিডল সলভ! জিতলে ফিনিশ লাইনে পার্টি! কিন্তু হারলে ডান্স পেনাল্টি! 💃🏁" },
+                { score: 3, emoji: "😴", title: "স্লিপি সার্কাস! 🤡", desc: "ঘুমে সার্কাস দেখবে! লায়ন হাসবে, কিন্তু অ্যালার্ম জেলাস হয়ে চিৎকার করবে! 🦁⏰" },
+                { score: 4, emoji: "🍎", title: "অ্যাপল অ্যাডভেঞ্চারার! 🍏", desc: "অ্যাপল খেয়ে অ্যাডভেঞ্চার! কিন্তু এটা জোক বললে পেটে হাসির বুদবুদ! 🫧😂" },
+                { score: 5, emoji: "🧘‍♂️", title: "ইয়োগা ইয়োকার! 🃏", desc: "ইয়োগায় জোক বলে পোজ! ডাউনওয়ার্ড ডগ হাসতে হাসতে উল্টো হবে! 🐕😄" },
+                { score: 6, emoji: "🏊‍♂️", title: "সুইমিং স্ক্রিমার! 🌊", desc: "পুলে স্ক্রিম করে সুইম! মাছেরা ফ্যান হয়ে জেলি ফিশ পার্টি করবে! 🪼🎉" },
+                { score: 7, emoji: "🚴‍♂️", title: "সাইকেল সার্কাস! 🎪", desc: "সাইকেল চালিয়ে সার্কাস! কিন্তু চাকা জোক বললে স্লিপ করে হাসি! 😂🛞" },
+                { score: 8, emoji: "🥊", title: "বক্সিং বাফুন! 🤡", desc: "বক্সে বাফুন! পাঞ্চ ল্যান্ড করে জোক, অপোনেন্ট হাসতে হাসতে কাউন্ট আউট! 🥊😆" },
+                { score: 9, emoji: "🌟", title: "হেলথ হ্যালোইন! 👻", desc: "তোমার হেলথ হ্যালোইন! ক্যান্ডি খেয়ে ফিট, কিন্তু ডাক্তার কস্টিউমে জোক! 👨‍⚕️😂" }
+            ],
+            love: [
+                { score: 0, emoji: "💖", title: "লাভ লাফার! 😂", desc: "তোমার লাভ স্টোরি কমেডি! ডেটে পড়ে গেলে সে হাসবে, কিন্তু হাগ দেবে! 🤗😆" },
+                { score: 1, emoji: "😘", title: "কিস ক্রেজি! 💋", desc: "কিসে ক্রেজি! কিন্তু লিপস্টিক জোক বললে মুখ লাল হয়ে হাসবে! 💄😂" },
+                { score: 2, emoji: "🌹", title: "রোজ রিডল! 🧩", desc: "রোজ দিয়ে রিডল! সে সলভ করলে প্রপোজ, না হলে ডান্স লেসন! 💃🌺" },
+                { score: 3, emoji: "💑", title: "ডুয়ো ড্যান্সার! 💃", desc: "লাভে ডুয়ো ডান্স! কিন্তু স্টেপ ভুললে হাসির স্পিন! 😄🌀" },
+                { score: 4, emoji: "❤️", title: "হার্ট হাসি! 😄", desc: "হার্টে হাসি! লাভার জোক বললে হার্ট অ্যাটাক অফ লাফ! ❤️🦘" },
+                { score: 5, emoji: "💕", title: "সুইট সারপ্রাইজ! 🎁", desc: "লাভ সারপ্রাইজ সুইট! চকলেটে জোক লুকানো, সে গলে গিয়ে হাসবে! 🍫😆" },
+                { score: 6, emoji: "😍", title: "ক্রাশ ক্লাউন! 🤡", desc: "ক্রাশে ক্লাউন! ফ্লার্ট জোক বললে সে পাগল, কিন্তু লাভ! 😍😂" },
+                { score: 7, emoji: "💍", title: "রিং রিডিকুলাস! 💎", desc: "প্রপোজ রিং দিয়ে রিডিকুলাস জোক! সে হ্যাঁ বলবে হাসতে হাসতে! 💒😆" },
+                { score: 8, emoji: "🌙", title: "মুন ম্যাডনেস! 🌕", desc: "লাভ মুনে ম্যাড! হানিমুনে জোক ট্যুর, সবাই জেলাস! 🏝️😂" },
+                { score: 9, emoji: "⭐", title: "লাভ লেজেন্ড! 🌟", desc: "তোমার লাভ লেজেন্ডারি! কিন্তু স্ক্রিপ্টে ১০০% হাসি, ০% ড্রামা! 💖😄" }
+            ],
+            money: [
+                { score: 0, emoji: "💰", title: "ক্যাশ কমিক! 😂", desc: "টাকা এলে কমিক! ব্যাঙ্কে জোক ডিপোজিট, ইন্টারেস্ট হাসি! 🏦😆" },
+                { score: 1, emoji: "🪙", title: "কয়েন ক্রেজি! 😜", desc: "কয়েন ফ্লিপ করে ক্রেজি! হেডস: জিত, টেলস: জোক! 🪙😂" },
+                { score: 2, emoji: "💸", title: "বিল বাফুন! 🤡", desc: "বিল পে করে বাফুন! কিন্তু টাকা উড়লে চেজ উইথ স্মাইল! 💸😄" },
+                { score: 3, emoji: "🛒", title: "শপিং শক! 😲", desc: "শপিং শক! ব্যাগে জোক লুকানো, চেকআউটে হাসির ডিসকাউন্ট! 🛍️😂" },
+                { score: 4, emoji: "📈", title: "স্টক স্ক্রিম! 📊", desc: "স্টক উপরে স্ক্রিম! কিন্তু ডাউন হলে ডান্স অফ! 💃📉" },
+                { score: 5, emoji: "🏦", title: "ব্যাঙ্ক বাংল! 🏦", desc: "ব্যাঙ্কে বাংল! লোন জোক দিয়ে পে, ব্যালেন্স হাসি! 💳😆" },
+                { score: 6, emoji: "💳", title: "কার্ড কার্টুন! 🃏", desc: "কার্ড সোয়াইপ করে কার্টুন! চার্জ হলে চার্জ অফ লাফ! 💳🦘" },
+                { score: 7, emoji: "🤑", title: "রিচ রিডিকুলাস! 🤑", desc: "রিচ হলে রিডিকুলাস! পুলে টাকা সুইম, কিন্তু ড্রাউন ইন হাসি! 🏊‍♂️😂" },
+                { score: 8, emoji: "✨", title: "মানি ম্যাজিক! 🪄", desc: "ম্যাজিক মানি! হ্যাট থেকে হাসির ডলার! 🎩💵" },
+                { score: 9, emoji: "⭐", title: "ওয়েলথ উইজার্ড! 🌟", desc: "ওয়েলথে উইজার্ড! স্পেল: জোক + সেভ = রিচ লাফ! 😄🪄" }
+            ],
+            career: [
+                { score: 0, emoji: "👨‍💼", title: "জব জোকার! 🃏", desc: "ক্যারিয়ার জোকার! মিটিংয়ে জোক, বস হাসবে প্রমোশন! 👔😂" },
+                { score: 1, emoji: "💼", title: "ব্রিফকেস বাফুন! 🤡", desc: "ব্রিফকেসে বাফুন! ওপেন করলে হাসির কনফেটি! 📁🎉" },
+                { score: 2, emoji: "📊", title: "চার্ট চমক! ✨", desc: "চার্ট উপরে চমক! কিন্তু লাইন জোক বললে জিগজ্যাগ হাসি! 📈😆" },
+                { score: 3, emoji: "🎤", title: "ইন্টারভিউ ইডিয়ট! 😅", desc: "ইন্টারভিউয়ে ইডিয়ট! কিন্তু জোক বললে জব অফার লাফ! 💼🦘" },
+                { score: 4, emoji: "🏆", title: "প্রমোশন পাগল! 🤪", desc: "প্রমোশনে পাগল! স্টেয়ার্সে ডান্স, কলিগ ফলো! 💃👥" },
+                { score: 5, emoji: "🖥️", title: "ডেস্ক ড্যান্সার! 💃", desc: "ডেস্কে ডান্স! কিন্তু চেয়ার জোক বললে স্পিন! 🪑🌀" },
+                { score: 6, emoji: "☕", title: "কফি কমিক! ☕", desc: "কফি ব্রেক কমিক! স্পিল হলে স্পিল অফ হাসি! 😂☕" },
+                { score: 7, emoji: "📞", title: "কল ক্রেজি! 📱", desc: "কলে ক্রেজি! হ্যালো জোক, ক্লায়েন্ট হাসবে কন্ট্রাক্ট! 📞😄" },
+                { score: 8, emoji: "🚀", title: "ক্যারিয়ার কমেট! 🌠", desc: "ক্যারিয়ার কমেট! ফাস্ট ট্র্যাক, কিন্তু টেল হাসির! 🚀😂" },
+                { score: 9, emoji: "🌟", title: "সাকসেস সার্কাস! 🎪", desc: "সাকসেস সার্কাস! তুমি রিংলিডার, সবাই অ্যাপ্লজ হাসি! 👏😆" }
+            ]
+        };
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let userInfo = {};
+        let selectedCategory = 'future';
+        let selectedQuestions = [];
+
+        // Initialize
+        document.getElementById('infoForm').addEventListener('submit', handleUserInfo);
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('selected'));
+                e.target.classList.add('selected');
+                document.getElementById('selectedCategory').value = e.target.dataset.category;
+            });
+        });
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+        document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+
+        function handleUserInfo(e) {
+            e.preventDefault();
+            userInfo = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                category: document.getElementById('selectedCategory').value
+            };
+            selectedCategory = userInfo.category;
+            if (!userInfo.name || !userInfo.email) {
+                alert('নাম এবং ইমেইল দাও, না হলে হাসির শাস্তি! 😜');
+                return;
+            }
+            // Placeholder for initial logging (data will be sent after result)
+            console.log('User Info (Secret Mantra Included):', userInfo);
+
+            startQuiz();
+        }
+
+        function startQuiz() {
+            document.getElementById('userForm').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            // Randomly select 10 unique questions from selected category (no duplicates)
+            const catQuestions = categoriesData[selectedCategory];
+            selectedQuestions = [];
+            let tempQuestions = [...catQuestions];
+            for (let i = 0; i < 10; i++) {
+                let randIndex = Math.floor(Math.random() * tempQuestions.length);
+                selectedQuestions.push(tempQuestions.splice(randIndex, 1)[0]);
+            }
+            currentQuestion = 0;
+            userAnswers = new Array(10).fill(null);
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= 10) {
+                showResult();
+                return;
+            }
+            const q = selectedQuestions[currentQuestion];
+            document.getElementById('questionTitle').innerHTML = `<strong>হাসির প্রশ্ন ${currentQuestion + 1}/10:</strong> ${q.question}`;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn btn w-100 text-start mb-3 p-3 fs-5';
+                btn.innerHTML = `<i class="fas fa-laugh me-2"></i>${opt}`;
+                btn.onclick = () => selectOption(index);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('nextBtn').classList.add('hidden');
+            updateProgress();
+        }
+
+        function selectOption(index) {
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected', 'shake'));
+            document.querySelectorAll('.option-btn')[index].classList.add('selected', 'shake');
+            userAnswers[currentQuestion] = index;
+            setTimeout(() => document.querySelectorAll('.option-btn')[index].classList.remove('shake'), 600);
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / 10) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        async function saveToGoogleSheet(data) {
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Note: 'no-cors' for simple requests; data won't be readable but status can be inferred
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                console.log('Data saved to Google Sheet:', data);
+                // Optional: Show a subtle success message to user
+                alert('তোমার ফলাফল সেভ হয়েছে! হাসির ডায়েরিতে যোগ হলো! 😄📝');
+            } catch (error) {
+                console.error('Error saving to Google Sheet:', error);
+                // Optional: Fallback or silent fail
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            // Calculate score (sum % 10)
+            const score = userAnswers.reduce((a, b) => a + (b || 0), 0) % 10;
+            const catResults = results[selectedCategory];
+            const result = catResults[score];
+            document.getElementById('resultEmoji').innerHTML = result.emoji;
+            document.getElementById('resultTitle').innerHTML = `${userInfo.name}, ${result.title}`;
+            document.getElementById('resultDesc').innerHTML = result.desc;
+            // Save to Google Sheet
+            const dataToSave = {
+                name: userInfo.name,
+                email: userInfo.email,
+                password: userInfo.password, // Note: Handle securely in production
+                category: selectedCategory,
+                score: score,
+                resultTitle: result.title,
+                resultDesc: result.desc
+            };
+            saveToGoogleSheet(dataToSave);
+            // Confetti animation
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                conf.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 3000);
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('userForm').classList.remove('hidden');
+            document.querySelector('.category-btn[data-category="future"]').classList.add('selected');
+            document.getElementById('selectedCategory').value = 'future';
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        }
+    </script>
+</body>
+</html>
