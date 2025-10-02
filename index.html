@@ -219,7 +219,99 @@
         font-size: 0.9rem;
     }
 }
+@media (max-width: 768px) {
+    .quiz-container { margin: 10px; padding: 20px; }
+    .result-emoji { font-size: 4rem; }
+    .category-btn { font-size: 0.9rem; padding: 10px; }
+}
 
+/* Mobile-Friendly Quiz CSS */
+@media (max-width: 767px) {
+    body {
+        font-size: 12px; /* Smaller base font size */
+        padding: 0 10px;
+    }
+
+    .quiz-container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    h2, h3, h4 {
+        font-size: 1.1rem; /* Smaller heading font */
+        text-align: center;
+    }
+
+    #questionTitle {
+        font-size: 1rem; /* Smaller question title font */
+        width: 100%; /* Full width */
+        padding: 0 0 10px 0; /* Some bottom padding */
+        margin-bottom: 0; /* Remove bottom margin to allow tight spacing */
+        line-height: 1.3; /* Allow for multi-line wrapping */
+        display: block;
+        word-wrap: break-word; /* Allow long words to break */
+        overflow-wrap: break-word;
+    }
+
+    /* Adjust the header container to stack vertically */
+    #quizSection > .d-flex {
+        flex-direction: column; /* Stack title and progress vertically */
+        align-items: stretch; /* Full width for children */
+        gap: 8px; /* Small gap between title and progress */
+        margin-bottom: 20px; /* Space below the entire header */
+    }
+
+    #quizSection > .d-flex > h3 {
+        flex: none; /* Don't grow, just fit content */
+        margin: 0;
+        text-align: left; /* Align left for better readability */
+    }
+
+    .progress {
+        height: 10px;
+        width: 100% !important; /* Full width */
+        white-space: nowrap;
+        display: block; /* Block to take full width */
+        margin: 0; /* No margins */
+    }
+
+    .category-btn, .option-btn {
+        width: 100%;
+        margin: 5px 0;
+        font-size: 0.8rem; /* Smaller button font */
+        padding: 10px 8px;
+    }
+
+    #options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #nextBtn {
+        padding: 12px;
+        font-size: 0.85rem; /* Smaller button font */
+    }
+
+    #resultSection .result-emoji {
+        font-size: 3.5rem; /* Slightly smaller emoji */
+    }
+
+    #restartBtn {
+        padding: 12px;
+        font-size: 0.85rem; /* Smaller button font */
+    }
+
+    /* Adjust spacing for user form inputs */
+    #infoForm input {
+        font-size: 0.85rem; /* Smaller input font */
+        padding: 8px;
+    }
+
+    #infoForm label {
+        font-size: 0.8rem; /* Smaller label font */
+    }
+}
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -272,7 +364,7 @@
                             </div>
                             <input type="hidden" id="selectedCategory" value="future">
                         </div>
-                        <button type="submit" class="btn w-100 py-3 fw-bold rounded-4" style="background: linear-gradient(45deg, #4facfe, #00f2fe); border: none; font-size: 1.2rem;">
+                        <button type="submit" class="btn w-100 py-3 fw-bold rounded-4" style="background: linear-gradient(45deg, #4facfe, #00f2fe); border: none; font-size: 0.8rem;">
                             <i class="fas fa-laugh me-2"></i> হাসির ঝড় শুরু করো! 🚀😂
                         </button>
                     </form>
@@ -280,11 +372,11 @@
 
                 <!-- Quiz Section -->
                 <div id="quizSection" class="quiz-container p-5 hidden">
-                    <div class="progress" style="width: 250px;">
-                            <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
-                        </div>
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h3 id="questionTitle" class="fw-bold" style="color: #4facfe;"></h3>
+                        <div class="progress" style="width: 250px;">
+                            <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
                     </div>
                     <div id="options" class="text-center"></div>
                     <button id="nextBtn" class="btn mt-4 w-100 py-3 fw-bold hidden rounded-4" style="background: linear-gradient(45deg, #00f2fe, #43e97b); border: none; font-size: 1.1rem;">
